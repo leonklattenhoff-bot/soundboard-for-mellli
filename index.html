@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>❤️Melinas Soundboard❤️</title>
+
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+/* Grid */
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 400px;
+  margin: 50px auto;
+}
+
+/* Buttons */
+.btn {
+  background: #222;
+  border-radius: 15px;
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.1s;
+  user-select: none;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* Drück-Effekt */
+.btn:active {
+  transform: scale(0.9);
+  background: #4CAF50;
+  box-shadow: inset 0 0 10px black;
+}
+
+/* Bild */
+.btn img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Text */
+.label {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* ❤️ Herzen */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  pointer-events: none;
+  animation: fly 1s ease-out forwards;
+}
+
+@keyframes fly {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120px) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Melinas Soundboard ❤️</h1>
+
+<div class="board">
+
+  <!-- Bibble Bild -->
+  <div class="btn" onclick="play('bibble-a-little-pouf.mp3', event)">
+    <img src="bibble.jpg">
+    <div class="label">Bibble</div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="btn" onclick="play('bibble-bebou-pwu.mp3', event)">
+    <div class="label">bebou pwu</div>
+  </div>
+
+  <div class="btn" onclick="play('bibble-bye-bye.mp3', event)">
+    <div class="label">bye bye</div>
+  </div>
+
+  <div class="btn" onclick="play('hay-ay-ay-barbie.mp3', event)">
+    <div class="label">hay ay ay</div>
+  </div>
+
+  <div class="btn" onclick="play('youre-joking-raquel.mp3', event)">
+    <div class="label">raquel</div>
+  </div>
+
+  <div class="btn" onclick="play('67.mp3', event)">
+    <div class="label">67</div>
+  </div>
+
+</div>
+
+<script>
+function play(file, event) {
+  const audio = new Audio("mp3/" + file);
+  audio.play();
+
+  // 💖 mehrere Herzen erzeugen
+  for (let i = 0; i < 3; i++) {
+    createHeart(
+      event.clientX + (Math.random() * 40 - 20),
+      event.clientY
+    );
+  }
+}
+
+function createHeart(x, y) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
